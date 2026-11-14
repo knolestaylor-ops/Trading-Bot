@@ -8,7 +8,7 @@ class MarketDataFrame:
             "high": pl.Float64,
             "low": pl.Float64,
             "close": pl.Float64,
-            "volume": pl.Float64,
+            "volume": pl.Int64,
         }
         self.df = pl.DataFrame(schema = self.schema)
 
@@ -125,7 +125,7 @@ class MarketDataFrame:
         high_price = float(bar["high"])
         low_price = float(bar["low"])
         close_price = float(bar["close"])
-        volume = int(bar["volume"])
+        volume = float(bar["volume"])
 
         self._validate_prices(open_price, high_price, low_price, close_price)
         self._validate_OHCL(high_price, low_price, open_price, close_price)
